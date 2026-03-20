@@ -4,6 +4,7 @@ import SearchModeNav from '@/components/features/sidebar/SearchModeNav';
 import HybridWeightPanel from '@/components/features/sidebar/HybridWeightPanel';
 import ResultsLimitSelect from '@/components/features/sidebar/ResultsLimitSelect';
 import { AnimatePresence } from 'framer-motion';
+import { useChatStore } from '@/lib/stores/chat.store';
 
 export function Sidebar() {
   const { searchType, setSearchType } = useSearchStore();
@@ -36,8 +37,7 @@ export function Sidebar() {
         <div className="mt-4">
           <button
             onClick={() => {
-              const chatStore = require('@/lib/stores/chat.store');
-              chatStore.useChatStore.getState().clearMessages();
+              useChatStore.getState().clearMessages();
             }}
             className="w-full px-3 py-2 rounded-md bg-white/[0.03] hover:bg-white/[0.04] text-sm"
             aria-label="Clear chat"

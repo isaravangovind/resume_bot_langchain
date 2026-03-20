@@ -23,7 +23,7 @@ export function ChatInputBar() {
   );
 
   return (
-    <div className="p-3 border-t border-white/[0.04]">
+    <div className="p-3 border-t border-white/[0.04] bg-bg-base sticky bottom-0 z-10">
       <textarea
         ref={textareaRef}
         value={value}

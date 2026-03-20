@@ -19,6 +19,10 @@ export interface SearchResult {
   content?: string;        // Maps from snippet
   snippet?: string;        // From backend
   source?: string;
+  // Conversational fields (optional) - populated when returned from conversational RAG
+  extractedInfo?: Record<string, any> | any;
+  llmReasoning?: string;
+  matchType?: string;
 }
 
 export interface SearchResponse {
